@@ -194,7 +194,7 @@ section { max-width: var(--ancho); margin: 0 auto; padding: 56px 16px; }
 /* portada con la foto del concurso (escena generada en el Bicentenario, sin texto) */
 .hero { position: relative; overflow: hidden; }
 .hero__foto { position: absolute; inset: 0; z-index: 0; }
-.hero__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; display: block; }
+.hero__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
 .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(35,26,21,.88) 0%, rgba(35,26,21,.72) 45%, rgba(35,26,21,.94) 100%); }
 .hero__in { position: relative; z-index: 2; }
 @media (min-width: 900px) { .hero::after { background: linear-gradient(90deg, rgba(35,26,21,.95) 0%, rgba(35,26,21,.82) 45%, rgba(35,26,21,.35) 75%, rgba(35,26,21,.55) 100%); } .hero__foto img { object-position: 70% 50%; } }
