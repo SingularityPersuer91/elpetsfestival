@@ -18,7 +18,8 @@
     var d = new Date(iso); if (isNaN(d)) return "";
     return d.getDate() + " " + MESES[d.getMonth()] + ", " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
   }
-  function enlaceIG(url, txt, cls) { var a = el("a", cls || "reel__votar", txt); a.href = url; a.target = "_blank"; a.rel = "noopener"; return a; }
+  function evento(n, d) { try { if (window.fbq) window.fbq("trackCustom", n, d || {}); } catch (e) {} }
+  function enlaceIG(url, txt, cls) { var a = el("a", cls || "reel__votar", txt); a.href = url; a.target = "_blank"; a.rel = "noopener"; a.addEventListener("click", function () { evento("GrabaVotar"); }); return a; }
 
   function cargarEmbed() {
     if (embedCargado) { if (window.instgrm) window.instgrm.Embeds.process(); return; }
@@ -155,6 +156,7 @@
     cp.addEventListener("click", function () {
       var s = cp.querySelector("span"), t = s.textContent;
       var hecho = function () { s.textContent = "Copiado"; setTimeout(function () { s.textContent = t; }, 1600); };
+      evento("GrabaCopiarHashtag");
       if (navigator.clipboard) navigator.clipboard.writeText(cp.getAttribute("data-copiar")).then(hecho).catch(function () {});
     });
   }
